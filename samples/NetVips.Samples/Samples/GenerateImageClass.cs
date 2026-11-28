@@ -424,9 +424,19 @@ public class GenerateImageClass : ISample
         result.AppendLine(")")
             .AppendLine($"{indent}{{");
 
+        var optionsVarName = "options";
+        if (operationName.Contains("load"))
+        {
+            optionsVarName = "loadOptions";
+        }
+        else if (operationName.Contains("save"))
+        {
+            optionsVarName = "saveOptions";
+        }
+
         if (optionalInput.Length > 0)
         {
-            result.AppendLine($"{indent}    var options = new VOption();").AppendLine();
+            result.AppendLine($"{indent}    var {optionsVarName} = new VOption();").AppendLine();
 
             foreach (var arg in optionalInput)
             {
@@ -438,20 +448,20 @@ public class GenerateImageClass : ISample
                 if (operationName.StartsWith("dzsave") && arg.Name == "imagename")
                 {
                     result.AppendLine(
-                        $"{indent}    options.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? {optionsName} : \"basename\", {safeIdentifier});");
+                        $"{indent}    {optionsVarName}.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? {optionsName} : \"basename\", {safeIdentifier});");
                 }
                 else if (arg.Type == FailOnType)
                 {
-                    result.AppendLine($"{indent}    options.AddFailOn({safeIdentifier});");
+                    result.AppendLine($"{indent}    {optionsVarName}.AddFailOn({safeIdentifier});");
                 }
                 else if (arg.Type == ForeignKeepType)
                 {
-                    result.Append($"{indent}    options.AddForeignKeep({safeIdentifier}");
+                    result.Append($"{indent}    {optionsVarName}.AddForeignKeep({safeIdentifier}");
                     result.AppendLine(operationName.StartsWith("dzsave") ? ", true);" : ");");
                 }
                 else
                 {
-                    result.AppendLine($"{indent}    options.AddIfPresent({optionsName}, {safeIdentifier});");
+                    result.AppendLine($"{indent}    {optionsVarName}.AddIfPresent({optionsName}, {safeIdentifier});");
                 }
             }
 
@@ -464,7 +474,7 @@ public class GenerateImageClass : ISample
             {
                 foreach (var arg in outParameters)
                 {
-                    result.AppendLine($"{indent}    options.Add(\"{arg.Name}\", true);");
+                    result.AppendLine($"{indent}    {optionsVarName}.Add(\"{arg.Name}\", true);");
                 }
             }
             else
@@ -485,7 +495,7 @@ public class GenerateImageClass : ISample
                 .Append($"{indent}    var results = ")
                 .Append(intro.MemberX.HasValue ? "this" : "Operation")
                 .Append($".Call(\"{operationName}\"")
-                .Append(optionalInput.Length > 0 ? ", options" : ", optionalOutput");
+                .Append(optionalInput.Length > 0 ? $", {optionsVarName}" : ", optionalOutput");
         }
         else
         {
@@ -499,7 +509,7 @@ public class GenerateImageClass : ISample
                 .Append($".Call(\"{operationName}\"");
             if (optionalInput.Length > 0)
             {
-                result.Append(", options");
+                result.Append($", {optionsVarName}");
             }
         }
 

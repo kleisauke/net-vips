@@ -78,16 +78,16 @@ public partial class Image
                 throw new VipsException("unable to load from buffer");
             }
 
-            var options = new VOption();
+            var loadOptions = new VOption();
             if (kwargs != null)
             {
-                options.Merge(kwargs);
+                loadOptions.Merge(kwargs);
             }
 
-            options.AddIfPresent(nameof(access), access);
-            options.AddFailOn(failOn);
+            loadOptions.AddIfPresent(nameof(access), access);
+            loadOptions.AddFailOn(failOn);
 
-            options.Add("string_options", strOptions);
+            loadOptions.Add("string_options", strOptions);
 
             var ptr = Internal.VipsBlob.Copy(dataFixed, (nuint)data.Length);
             if (ptr == IntPtr.Zero)
@@ -96,7 +96,7 @@ public partial class Image
             }
 
             using var blob = new VipsBlob(ptr);
-            return Operation.Call(operationName, options, blob) as Image;
+            return Operation.Call(operationName, loadOptions, blob) as Image;
         }
     }
 

@@ -257,20 +257,20 @@ public partial class Image : VipsObject
             throw new VipsException($"unable to load from file {vipsFilename}");
         }
 
-        var options = new VOption();
+        var loadOptions = new VOption();
         if (kwargs != null)
         {
-            options.Merge(kwargs);
+            loadOptions.Merge(kwargs);
         }
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("string_options", fileOptions);
+        loadOptions.Add("string_options", fileOptions);
 
-        return Operation.Call(operationName, options, filename.ToUtf8String(true)) as Image;
+        return Operation.Call(operationName, loadOptions, filename.ToUtf8String(true)) as Image;
     }
 
     /// <summary>
@@ -302,18 +302,18 @@ public partial class Image : VipsObject
             throw new VipsException("unable to load from buffer");
         }
 
-        var options = new VOption();
+        var loadOptions = new VOption();
         if (kwargs != null)
         {
-            options.Merge(kwargs);
+            loadOptions.Merge(kwargs);
         }
 
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("string_options", strOptions);
+        loadOptions.Add("string_options", strOptions);
 
-        return Operation.Call(operationName, options, data) as Image;
+        return Operation.Call(operationName, loadOptions, data) as Image;
     }
 
     /// <summary>
@@ -392,20 +392,20 @@ public partial class Image : VipsObject
         var operationName = FindLoadSource(source);
         Vips.ErrorThaw();
 
-        var options = new VOption();
+        var loadOptions = new VOption();
         if (kwargs != null)
         {
-            options.Merge(kwargs);
+            loadOptions.Merge(kwargs);
         }
 
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("string_options", strOptions);
+        loadOptions.Add("string_options", strOptions);
 
         if (operationName != null)
         {
-            return Operation.Call(operationName, options, source) as Image;
+            return Operation.Call(operationName, loadOptions, source) as Image;
         }
 
         #region fallback mechanism
@@ -420,7 +420,7 @@ public partial class Image : VipsObject
                 throw new VipsException("unable to load from source");
             }
 
-            return Operation.Call(operationName, options, filename.ToUtf8String()) as Image;
+            return Operation.Call(operationName, loadOptions, filename.ToUtf8String()) as Image;
         }
 
         // Try with the old buffer-based loaders.
@@ -445,7 +445,7 @@ public partial class Image : VipsObject
             throw new VipsException("unable to load from source");
         }
 
-        return Operation.Call(operationName, options, blob) as Image;
+        return Operation.Call(operationName, loadOptions, blob) as Image;
 
         #endregion
     }

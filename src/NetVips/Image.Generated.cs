@@ -97,14 +97,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Analyzeload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("analyzeload", options, filename) as Image;
+        return Operation.Call("analyzeload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -124,16 +124,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Analyzeload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("analyzeload", options, filename) as object[];
+        var results = Operation.Call("analyzeload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -837,18 +837,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Csvload(string filename, int? skip = null, int? lines = null, string whitespace = null, string separator = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(skip), skip);
-        options.AddIfPresent(nameof(lines), lines);
-        options.AddIfPresent(nameof(whitespace), whitespace);
-        options.AddIfPresent(nameof(separator), separator);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(skip), skip);
+        loadOptions.AddIfPresent(nameof(lines), lines);
+        loadOptions.AddIfPresent(nameof(whitespace), whitespace);
+        loadOptions.AddIfPresent(nameof(separator), separator);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("csvload", options, filename) as Image;
+        return Operation.Call("csvload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -872,20 +872,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Csvload(string filename, out Enums.ForeignFlags flags, int? skip = null, int? lines = null, string whitespace = null, string separator = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(skip), skip);
-        options.AddIfPresent(nameof(lines), lines);
-        options.AddIfPresent(nameof(whitespace), whitespace);
-        options.AddIfPresent(nameof(separator), separator);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(skip), skip);
+        loadOptions.AddIfPresent(nameof(lines), lines);
+        loadOptions.AddIfPresent(nameof(whitespace), whitespace);
+        loadOptions.AddIfPresent(nameof(separator), separator);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("csvload", options, filename) as object[];
+        var results = Operation.Call("csvload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -912,17 +912,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image CsvloadSource(Source source, int? skip = null, int? lines = null, string whitespace = null, string separator = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(skip), skip);
-        options.AddIfPresent(nameof(lines), lines);
-        options.AddIfPresent(nameof(whitespace), whitespace);
-        options.AddIfPresent(nameof(separator), separator);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(skip), skip);
+        loadOptions.AddIfPresent(nameof(lines), lines);
+        loadOptions.AddIfPresent(nameof(whitespace), whitespace);
+        loadOptions.AddIfPresent(nameof(separator), separator);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("csvload_source", options, source) as Image;
+        return Operation.Call("csvload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -972,19 +972,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image CsvloadSource(Source source, out Enums.ForeignFlags flags, int? skip = null, int? lines = null, string whitespace = null, string separator = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(skip), skip);
-        options.AddIfPresent(nameof(lines), lines);
-        options.AddIfPresent(nameof(whitespace), whitespace);
-        options.AddIfPresent(nameof(separator), separator);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(skip), skip);
+        loadOptions.AddIfPresent(nameof(lines), lines);
+        loadOptions.AddIfPresent(nameof(whitespace), whitespace);
+        loadOptions.AddIfPresent(nameof(separator), separator);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("csvload_source", options, source) as object[];
+        var results = Operation.Call("csvload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -1036,15 +1036,15 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Csvsave(string filename, string separator = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(separator), separator);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(separator), separator);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("csvsave", options, filename);
+        this.Call("csvsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -1063,15 +1063,15 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void CsvsaveTarget(Target target, string separator = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(separator), separator);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(separator), separator);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("csvsave_target", options, target);
+        this.Call("csvsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -1111,15 +1111,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Dcrawload(string filename, int? bitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("dcrawload", options, filename) as Image;
+        return Operation.Call("dcrawload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -1140,17 +1140,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Dcrawload(string filename, out Enums.ForeignFlags flags, int? bitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("dcrawload", options, filename) as object[];
+        var results = Operation.Call("dcrawload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -1174,14 +1174,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image DcrawloadBuffer(byte[] buffer, int? bitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("dcrawload_buffer", options, buffer) as Image;
+        return Operation.Call("dcrawload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -1201,16 +1201,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image DcrawloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? bitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("dcrawload_buffer", options, buffer) as object[];
+        var results = Operation.Call("dcrawload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -1234,14 +1234,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image DcrawloadSource(Source source, int? bitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("dcrawload_source", options, source) as Image;
+        return Operation.Call("dcrawload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -1285,16 +1285,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image DcrawloadSource(Source source, out Enums.ForeignFlags flags, int? bitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("dcrawload_source", options, source) as object[];
+        var results = Operation.Call("dcrawload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -1430,28 +1430,28 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Dzsave(string filename, string imagename = null, Enums.ForeignDzLayout? layout = null, string suffix = null, int? overlap = null, int? tileSize = null, bool? centre = null, Enums.ForeignDzDepth? depth = null, Enums.Angle? angle = null, Enums.ForeignDzContainer? container = null, int? compression = null, Enums.RegionShrink? regionShrink = null, int? skipBlanks = null, string id = null, int? q = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? nameof(imagename) : "basename", imagename);
-        options.AddIfPresent(nameof(layout), layout);
-        options.AddIfPresent(nameof(suffix), suffix);
-        options.AddIfPresent(nameof(overlap), overlap);
-        options.AddIfPresent("tile_size", tileSize);
-        options.AddIfPresent(nameof(centre), centre);
-        options.AddIfPresent(nameof(depth), depth);
-        options.AddIfPresent(nameof(angle), angle);
-        options.AddIfPresent(nameof(container), container);
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent("region_shrink", regionShrink);
-        options.AddIfPresent("skip_blanks", skipBlanks);
-        options.AddIfPresent(nameof(id), id);
-        options.AddIfPresent("Q", q);
-        options.AddForeignKeep(keep, true);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? nameof(imagename) : "basename", imagename);
+        saveOptions.AddIfPresent(nameof(layout), layout);
+        saveOptions.AddIfPresent(nameof(suffix), suffix);
+        saveOptions.AddIfPresent(nameof(overlap), overlap);
+        saveOptions.AddIfPresent("tile_size", tileSize);
+        saveOptions.AddIfPresent(nameof(centre), centre);
+        saveOptions.AddIfPresent(nameof(depth), depth);
+        saveOptions.AddIfPresent(nameof(angle), angle);
+        saveOptions.AddIfPresent(nameof(container), container);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent("region_shrink", regionShrink);
+        saveOptions.AddIfPresent("skip_blanks", skipBlanks);
+        saveOptions.AddIfPresent(nameof(id), id);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddForeignKeep(keep, true);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("dzsave", options, filename);
+        this.Call("dzsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -1483,28 +1483,28 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] DzsaveBuffer(string imagename = null, Enums.ForeignDzLayout? layout = null, string suffix = null, int? overlap = null, int? tileSize = null, bool? centre = null, Enums.ForeignDzDepth? depth = null, Enums.Angle? angle = null, Enums.ForeignDzContainer? container = null, int? compression = null, Enums.RegionShrink? regionShrink = null, int? skipBlanks = null, string id = null, int? q = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? nameof(imagename) : "basename", imagename);
-        options.AddIfPresent(nameof(layout), layout);
-        options.AddIfPresent(nameof(suffix), suffix);
-        options.AddIfPresent(nameof(overlap), overlap);
-        options.AddIfPresent("tile_size", tileSize);
-        options.AddIfPresent(nameof(centre), centre);
-        options.AddIfPresent(nameof(depth), depth);
-        options.AddIfPresent(nameof(angle), angle);
-        options.AddIfPresent(nameof(container), container);
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent("region_shrink", regionShrink);
-        options.AddIfPresent("skip_blanks", skipBlanks);
-        options.AddIfPresent(nameof(id), id);
-        options.AddIfPresent("Q", q);
-        options.AddForeignKeep(keep, true);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? nameof(imagename) : "basename", imagename);
+        saveOptions.AddIfPresent(nameof(layout), layout);
+        saveOptions.AddIfPresent(nameof(suffix), suffix);
+        saveOptions.AddIfPresent(nameof(overlap), overlap);
+        saveOptions.AddIfPresent("tile_size", tileSize);
+        saveOptions.AddIfPresent(nameof(centre), centre);
+        saveOptions.AddIfPresent(nameof(depth), depth);
+        saveOptions.AddIfPresent(nameof(angle), angle);
+        saveOptions.AddIfPresent(nameof(container), container);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent("region_shrink", regionShrink);
+        saveOptions.AddIfPresent("skip_blanks", skipBlanks);
+        saveOptions.AddIfPresent(nameof(id), id);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddForeignKeep(keep, true);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("dzsave_buffer", options) as byte[];
+        return this.Call("dzsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -1536,28 +1536,28 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void DzsaveTarget(Target target, string imagename = null, Enums.ForeignDzLayout? layout = null, string suffix = null, int? overlap = null, int? tileSize = null, bool? centre = null, Enums.ForeignDzDepth? depth = null, Enums.Angle? angle = null, Enums.ForeignDzContainer? container = null, int? compression = null, Enums.RegionShrink? regionShrink = null, int? skipBlanks = null, string id = null, int? q = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? nameof(imagename) : "basename", imagename);
-        options.AddIfPresent(nameof(layout), layout);
-        options.AddIfPresent(nameof(suffix), suffix);
-        options.AddIfPresent(nameof(overlap), overlap);
-        options.AddIfPresent("tile_size", tileSize);
-        options.AddIfPresent(nameof(centre), centre);
-        options.AddIfPresent(nameof(depth), depth);
-        options.AddIfPresent(nameof(angle), angle);
-        options.AddIfPresent(nameof(container), container);
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent("region_shrink", regionShrink);
-        options.AddIfPresent("skip_blanks", skipBlanks);
-        options.AddIfPresent(nameof(id), id);
-        options.AddIfPresent("Q", q);
-        options.AddForeignKeep(keep, true);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(NetVips.AtLeastLibvips(8, 15) ? nameof(imagename) : "basename", imagename);
+        saveOptions.AddIfPresent(nameof(layout), layout);
+        saveOptions.AddIfPresent(nameof(suffix), suffix);
+        saveOptions.AddIfPresent(nameof(overlap), overlap);
+        saveOptions.AddIfPresent("tile_size", tileSize);
+        saveOptions.AddIfPresent(nameof(centre), centre);
+        saveOptions.AddIfPresent(nameof(depth), depth);
+        saveOptions.AddIfPresent(nameof(angle), angle);
+        saveOptions.AddIfPresent(nameof(container), container);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent("region_shrink", regionShrink);
+        saveOptions.AddIfPresent("skip_blanks", skipBlanks);
+        saveOptions.AddIfPresent(nameof(id), id);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddForeignKeep(keep, true);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("dzsave_target", options, target);
+        this.Call("dzsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -1786,14 +1786,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Fitsload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("fitsload", options, filename) as Image;
+        return Operation.Call("fitsload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -1813,16 +1813,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Fitsload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("fitsload", options, filename) as object[];
+        var results = Operation.Call("fitsload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -1845,13 +1845,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image FitsloadSource(Source source, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("fitsload_source", options, source) as Image;
+        return Operation.Call("fitsload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -1893,15 +1893,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image FitsloadSource(Source source, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("fitsload_source", options, source) as object[];
+        var results = Operation.Call("fitsload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -1948,14 +1948,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Fitssave(string filename, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("fitssave", options, filename);
+        this.Call("fitssave", saveOptions, filename);
     }
 
     /// <summary>
@@ -2182,16 +2182,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Gifload(string filename, int? n = null, int? page = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("gifload", options, filename) as Image;
+        return Operation.Call("gifload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -2213,18 +2213,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Gifload(string filename, out Enums.ForeignFlags flags, int? n = null, int? page = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("gifload", options, filename) as object[];
+        var results = Operation.Call("gifload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -2249,15 +2249,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image GifloadBuffer(byte[] buffer, int? n = null, int? page = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("gifload_buffer", options, buffer) as Image;
+        return Operation.Call("gifload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -2278,17 +2278,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image GifloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? n = null, int? page = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("gifload_buffer", options, buffer) as object[];
+        var results = Operation.Call("gifload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -2313,15 +2313,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image GifloadSource(Source source, int? n = null, int? page = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("gifload_source", options, source) as Image;
+        return Operation.Call("gifload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -2367,17 +2367,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image GifloadSource(Source source, out Enums.ForeignFlags flags, int? n = null, int? page = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("gifload_source", options, source) as object[];
+        var results = Operation.Call("gifload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -2434,22 +2434,22 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Gifsave(string filename, double? dither = null, int? effort = null, int? bitdepth = null, double? interframeMaxerror = null, bool? reuse = null, double? interpaletteMaxerror = null, bool? interlace = null, bool? keepDuplicateFrames = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(dither), dither);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent("interframe_maxerror", interframeMaxerror);
-        options.AddIfPresent(nameof(reuse), reuse);
-        options.AddIfPresent("interpalette_maxerror", interpaletteMaxerror);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent("keep_duplicate_frames", keepDuplicateFrames);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(dither), dither);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent("interframe_maxerror", interframeMaxerror);
+        saveOptions.AddIfPresent(nameof(reuse), reuse);
+        saveOptions.AddIfPresent("interpalette_maxerror", interpaletteMaxerror);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent("keep_duplicate_frames", keepDuplicateFrames);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("gifsave", options, filename);
+        this.Call("gifsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -2475,22 +2475,22 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] GifsaveBuffer(double? dither = null, int? effort = null, int? bitdepth = null, double? interframeMaxerror = null, bool? reuse = null, double? interpaletteMaxerror = null, bool? interlace = null, bool? keepDuplicateFrames = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(dither), dither);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent("interframe_maxerror", interframeMaxerror);
-        options.AddIfPresent(nameof(reuse), reuse);
-        options.AddIfPresent("interpalette_maxerror", interpaletteMaxerror);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent("keep_duplicate_frames", keepDuplicateFrames);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(dither), dither);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent("interframe_maxerror", interframeMaxerror);
+        saveOptions.AddIfPresent(nameof(reuse), reuse);
+        saveOptions.AddIfPresent("interpalette_maxerror", interpaletteMaxerror);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent("keep_duplicate_frames", keepDuplicateFrames);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("gifsave_buffer", options) as byte[];
+        return this.Call("gifsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -2516,22 +2516,22 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void GifsaveTarget(Target target, double? dither = null, int? effort = null, int? bitdepth = null, double? interframeMaxerror = null, bool? reuse = null, double? interpaletteMaxerror = null, bool? interlace = null, bool? keepDuplicateFrames = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(dither), dither);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent("interframe_maxerror", interframeMaxerror);
-        options.AddIfPresent(nameof(reuse), reuse);
-        options.AddIfPresent("interpalette_maxerror", interpaletteMaxerror);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent("keep_duplicate_frames", keepDuplicateFrames);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(dither), dither);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent("interframe_maxerror", interframeMaxerror);
+        saveOptions.AddIfPresent(nameof(reuse), reuse);
+        saveOptions.AddIfPresent("interpalette_maxerror", interpaletteMaxerror);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent("keep_duplicate_frames", keepDuplicateFrames);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("gifsave_target", options, target);
+        this.Call("gifsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -2664,18 +2664,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Heifload(string filename, int? page = null, int? n = null, bool? thumbnail = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(thumbnail), thumbnail);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(thumbnail), thumbnail);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("heifload", options, filename) as Image;
+        return Operation.Call("heifload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -2699,20 +2699,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Heifload(string filename, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? thumbnail = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(thumbnail), thumbnail);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(thumbnail), thumbnail);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("heifload", options, filename) as object[];
+        var results = Operation.Call("heifload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -2739,17 +2739,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image HeifloadBuffer(byte[] buffer, int? page = null, int? n = null, bool? thumbnail = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(thumbnail), thumbnail);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(thumbnail), thumbnail);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("heifload_buffer", options, buffer) as Image;
+        return Operation.Call("heifload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -2772,19 +2772,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image HeifloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? thumbnail = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(thumbnail), thumbnail);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(thumbnail), thumbnail);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("heifload_buffer", options, buffer) as object[];
+        var results = Operation.Call("heifload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -2811,17 +2811,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image HeifloadSource(Source source, int? page = null, int? n = null, bool? thumbnail = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(thumbnail), thumbnail);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(thumbnail), thumbnail);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("heifload_source", options, source) as Image;
+        return Operation.Call("heifload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -2871,19 +2871,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image HeifloadSource(Source source, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? thumbnail = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(thumbnail), thumbnail);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(thumbnail), thumbnail);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("heifload_source", options, source) as object[];
+        var results = Operation.Call("heifload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -2942,22 +2942,22 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Heifsave(string filename, int? q = null, int? bitdepth = null, bool? lossless = null, Enums.ForeignHeifCompression? compression = null, int? effort = null, Enums.ForeignSubsample? subsampleMode = null, Enums.ForeignHeifEncoder? encoder = null, string tune = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddIfPresent(nameof(encoder), encoder);
-        options.AddIfPresent(nameof(tune), tune);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddIfPresent(nameof(encoder), encoder);
+        saveOptions.AddIfPresent(nameof(tune), tune);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("heifsave", options, filename);
+        this.Call("heifsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -2983,22 +2983,22 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] HeifsaveBuffer(int? q = null, int? bitdepth = null, bool? lossless = null, Enums.ForeignHeifCompression? compression = null, int? effort = null, Enums.ForeignSubsample? subsampleMode = null, Enums.ForeignHeifEncoder? encoder = null, string tune = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddIfPresent(nameof(encoder), encoder);
-        options.AddIfPresent(nameof(tune), tune);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddIfPresent(nameof(encoder), encoder);
+        saveOptions.AddIfPresent(nameof(tune), tune);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("heifsave_buffer", options) as byte[];
+        return this.Call("heifsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -3024,22 +3024,22 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void HeifsaveTarget(Target target, int? q = null, int? bitdepth = null, bool? lossless = null, Enums.ForeignHeifCompression? compression = null, int? effort = null, Enums.ForeignSubsample? subsampleMode = null, Enums.ForeignHeifEncoder? encoder = null, string tune = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddIfPresent(nameof(encoder), encoder);
-        options.AddIfPresent(nameof(tune), tune);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddIfPresent(nameof(encoder), encoder);
+        saveOptions.AddIfPresent(nameof(tune), tune);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("heifsave_target", options, target);
+        this.Call("heifsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -3538,16 +3538,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jp2kload(string filename, int? page = null, bool? oneshot = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(oneshot), oneshot);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(oneshot), oneshot);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("jp2kload", options, filename) as Image;
+        return Operation.Call("jp2kload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -3569,18 +3569,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jp2kload(string filename, out Enums.ForeignFlags flags, int? page = null, bool? oneshot = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(oneshot), oneshot);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(oneshot), oneshot);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jp2kload", options, filename) as object[];
+        var results = Operation.Call("jp2kload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -3605,15 +3605,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jp2kloadBuffer(byte[] buffer, int? page = null, bool? oneshot = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(oneshot), oneshot);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(oneshot), oneshot);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("jp2kload_buffer", options, buffer) as Image;
+        return Operation.Call("jp2kload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -3634,17 +3634,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jp2kloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? page = null, bool? oneshot = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(oneshot), oneshot);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(oneshot), oneshot);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jp2kload_buffer", options, buffer) as object[];
+        var results = Operation.Call("jp2kload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -3669,15 +3669,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jp2kloadSource(Source source, int? page = null, bool? oneshot = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(oneshot), oneshot);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(oneshot), oneshot);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("jp2kload_source", options, source) as Image;
+        return Operation.Call("jp2kload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -3723,17 +3723,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jp2kloadSource(Source source, out Enums.ForeignFlags flags, int? page = null, bool? oneshot = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(oneshot), oneshot);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(oneshot), oneshot);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jp2kload_source", options, source) as object[];
+        var results = Operation.Call("jp2kload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -3787,19 +3787,19 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Jp2ksave(string filename, int? tileWidth = null, int? tileHeight = null, bool? lossless = null, int? q = null, Enums.ForeignSubsample? subsampleMode = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("tile_width", tileWidth);
-        options.AddIfPresent("tile_height", tileHeight);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("tile_width", tileWidth);
+        saveOptions.AddIfPresent("tile_height", tileHeight);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("jp2ksave", options, filename);
+        this.Call("jp2ksave", saveOptions, filename);
     }
 
     /// <summary>
@@ -3822,19 +3822,19 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] Jp2ksaveBuffer(int? tileWidth = null, int? tileHeight = null, bool? lossless = null, int? q = null, Enums.ForeignSubsample? subsampleMode = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("tile_width", tileWidth);
-        options.AddIfPresent("tile_height", tileHeight);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("tile_width", tileWidth);
+        saveOptions.AddIfPresent("tile_height", tileHeight);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("jp2ksave_buffer", options) as byte[];
+        return this.Call("jp2ksave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -3857,19 +3857,19 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Jp2ksaveTarget(Target target, int? tileWidth = null, int? tileHeight = null, bool? lossless = null, int? q = null, Enums.ForeignSubsample? subsampleMode = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("tile_width", tileWidth);
-        options.AddIfPresent("tile_height", tileHeight);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("tile_width", tileWidth);
+        saveOptions.AddIfPresent("tile_height", tileHeight);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("jp2ksave_target", options, target);
+        this.Call("jp2ksave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -3915,17 +3915,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jpegload(string filename, int? shrink = null, bool? autorotate = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("jpegload", options, filename) as Image;
+        return Operation.Call("jpegload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -3948,19 +3948,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jpegload(string filename, out Enums.ForeignFlags flags, int? shrink = null, bool? autorotate = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jpegload", options, filename) as object[];
+        var results = Operation.Call("jpegload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -3986,16 +3986,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JpegloadBuffer(byte[] buffer, int? shrink = null, bool? autorotate = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("jpegload_buffer", options, buffer) as Image;
+        return Operation.Call("jpegload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -4017,18 +4017,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JpegloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? shrink = null, bool? autorotate = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jpegload_buffer", options, buffer) as object[];
+        var results = Operation.Call("jpegload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -4054,16 +4054,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JpegloadSource(Source source, int? shrink = null, bool? autorotate = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("jpegload_source", options, source) as Image;
+        return Operation.Call("jpegload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -4111,18 +4111,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JpegloadSource(Source source, out Enums.ForeignFlags flags, int? shrink = null, bool? autorotate = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jpegload_source", options, source) as object[];
+        var results = Operation.Call("jpegload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -4181,23 +4181,23 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Jpegsave(string filename, int? q = null, bool? optimizeCoding = null, bool? interlace = null, bool? trellisQuant = null, bool? overshootDeringing = null, bool? optimizeScans = null, int? quantTable = null, Enums.ForeignSubsample? subsampleMode = null, int? restartInterval = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("optimize_coding", optimizeCoding);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent("trellis_quant", trellisQuant);
-        options.AddIfPresent("overshoot_deringing", overshootDeringing);
-        options.AddIfPresent("optimize_scans", optimizeScans);
-        options.AddIfPresent("quant_table", quantTable);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddIfPresent("restart_interval", restartInterval);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("optimize_coding", optimizeCoding);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent("trellis_quant", trellisQuant);
+        saveOptions.AddIfPresent("overshoot_deringing", overshootDeringing);
+        saveOptions.AddIfPresent("optimize_scans", optimizeScans);
+        saveOptions.AddIfPresent("quant_table", quantTable);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddIfPresent("restart_interval", restartInterval);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("jpegsave", options, filename);
+        this.Call("jpegsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -4224,23 +4224,23 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] JpegsaveBuffer(int? q = null, bool? optimizeCoding = null, bool? interlace = null, bool? trellisQuant = null, bool? overshootDeringing = null, bool? optimizeScans = null, int? quantTable = null, Enums.ForeignSubsample? subsampleMode = null, int? restartInterval = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("optimize_coding", optimizeCoding);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent("trellis_quant", trellisQuant);
-        options.AddIfPresent("overshoot_deringing", overshootDeringing);
-        options.AddIfPresent("optimize_scans", optimizeScans);
-        options.AddIfPresent("quant_table", quantTable);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddIfPresent("restart_interval", restartInterval);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("optimize_coding", optimizeCoding);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent("trellis_quant", trellisQuant);
+        saveOptions.AddIfPresent("overshoot_deringing", overshootDeringing);
+        saveOptions.AddIfPresent("optimize_scans", optimizeScans);
+        saveOptions.AddIfPresent("quant_table", quantTable);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddIfPresent("restart_interval", restartInterval);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("jpegsave_buffer", options) as byte[];
+        return this.Call("jpegsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -4266,23 +4266,23 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void JpegsaveMime(int? q = null, bool? optimizeCoding = null, bool? interlace = null, bool? trellisQuant = null, bool? overshootDeringing = null, bool? optimizeScans = null, int? quantTable = null, Enums.ForeignSubsample? subsampleMode = null, int? restartInterval = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("optimize_coding", optimizeCoding);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent("trellis_quant", trellisQuant);
-        options.AddIfPresent("overshoot_deringing", overshootDeringing);
-        options.AddIfPresent("optimize_scans", optimizeScans);
-        options.AddIfPresent("quant_table", quantTable);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddIfPresent("restart_interval", restartInterval);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("optimize_coding", optimizeCoding);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent("trellis_quant", trellisQuant);
+        saveOptions.AddIfPresent("overshoot_deringing", overshootDeringing);
+        saveOptions.AddIfPresent("optimize_scans", optimizeScans);
+        saveOptions.AddIfPresent("quant_table", quantTable);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddIfPresent("restart_interval", restartInterval);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("jpegsave_mime", options);
+        this.Call("jpegsave_mime", saveOptions);
     }
 
     /// <summary>
@@ -4309,23 +4309,23 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void JpegsaveTarget(Target target, int? q = null, bool? optimizeCoding = null, bool? interlace = null, bool? trellisQuant = null, bool? overshootDeringing = null, bool? optimizeScans = null, int? quantTable = null, Enums.ForeignSubsample? subsampleMode = null, int? restartInterval = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("optimize_coding", optimizeCoding);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent("trellis_quant", trellisQuant);
-        options.AddIfPresent("overshoot_deringing", overshootDeringing);
-        options.AddIfPresent("optimize_scans", optimizeScans);
-        options.AddIfPresent("quant_table", quantTable);
-        options.AddIfPresent("subsample_mode", subsampleMode);
-        options.AddIfPresent("restart_interval", restartInterval);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("optimize_coding", optimizeCoding);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent("trellis_quant", trellisQuant);
+        saveOptions.AddIfPresent("overshoot_deringing", overshootDeringing);
+        saveOptions.AddIfPresent("optimize_scans", optimizeScans);
+        saveOptions.AddIfPresent("quant_table", quantTable);
+        saveOptions.AddIfPresent("subsample_mode", subsampleMode);
+        saveOptions.AddIfPresent("restart_interval", restartInterval);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("jpegsave_target", options, target);
+        this.Call("jpegsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -4374,16 +4374,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jxlload(string filename, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("jxlload", options, filename) as Image;
+        return Operation.Call("jxlload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -4405,18 +4405,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Jxlload(string filename, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jxlload", options, filename) as object[];
+        var results = Operation.Call("jxlload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -4441,15 +4441,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JxlloadBuffer(byte[] buffer, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("jxlload_buffer", options, buffer) as Image;
+        return Operation.Call("jxlload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -4470,17 +4470,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JxlloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jxlload_buffer", options, buffer) as object[];
+        var results = Operation.Call("jxlload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -4505,15 +4505,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JxlloadSource(Source source, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("jxlload_source", options, source) as Image;
+        return Operation.Call("jxlload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -4559,17 +4559,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image JxlloadSource(Source source, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("jxlload_source", options, source) as object[];
+        var results = Operation.Call("jxlload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -4624,20 +4624,20 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Jxlsave(string filename, int? tier = null, double? distance = null, int? effort = null, bool? lossless = null, int? q = null, int? bitdepth = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(tier), tier);
-        options.AddIfPresent(nameof(distance), distance);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(tier), tier);
+        saveOptions.AddIfPresent(nameof(distance), distance);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("jxlsave", options, filename);
+        this.Call("jxlsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -4661,20 +4661,20 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] JxlsaveBuffer(int? tier = null, double? distance = null, int? effort = null, bool? lossless = null, int? q = null, int? bitdepth = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(tier), tier);
-        options.AddIfPresent(nameof(distance), distance);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(tier), tier);
+        saveOptions.AddIfPresent(nameof(distance), distance);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("jxlsave_buffer", options) as byte[];
+        return this.Call("jxlsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -4698,20 +4698,20 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void JxlsaveTarget(Target target, int? tier = null, double? distance = null, int? effort = null, bool? lossless = null, int? q = null, int? bitdepth = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(tier), tier);
-        options.AddIfPresent(nameof(distance), distance);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(tier), tier);
+        saveOptions.AddIfPresent(nameof(distance), distance);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("jxlsave_target", options, target);
+        this.Call("jxlsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -5024,16 +5024,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Magickload(string filename, string density = null, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(density), density);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(density), density);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("magickload", options, filename) as Image;
+        return Operation.Call("magickload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -5055,18 +5055,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Magickload(string filename, out Enums.ForeignFlags flags, string density = null, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(density), density);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(density), density);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("magickload", options, filename) as object[];
+        var results = Operation.Call("magickload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -5092,16 +5092,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image MagickloadBuffer(byte[] buffer, string density = null, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(density), density);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(density), density);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("magickload_buffer", options, buffer) as Image;
+        return Operation.Call("magickload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -5123,18 +5123,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image MagickloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, string density = null, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(density), density);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(density), density);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("magickload_buffer", options, buffer) as object[];
+        var results = Operation.Call("magickload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -5160,16 +5160,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image MagickloadSource(Source source, string density = null, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(density), density);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(density), density);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("magickload_source", options, source) as Image;
+        return Operation.Call("magickload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -5217,18 +5217,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image MagickloadSource(Source source, out Enums.ForeignFlags flags, string density = null, int? page = null, int? n = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(density), density);
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(density), density);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("magickload_source", options, source) as object[];
+        var results = Operation.Call("magickload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -5283,19 +5283,19 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Magicksave(string filename, string format = null, int? quality = null, bool? optimizeGifFrames = null, bool? optimizeGifTransparency = null, int? bitdepth = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(format), format);
-        options.AddIfPresent(nameof(quality), quality);
-        options.AddIfPresent("optimize_gif_frames", optimizeGifFrames);
-        options.AddIfPresent("optimize_gif_transparency", optimizeGifTransparency);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(format), format);
+        saveOptions.AddIfPresent(nameof(quality), quality);
+        saveOptions.AddIfPresent("optimize_gif_frames", optimizeGifFrames);
+        saveOptions.AddIfPresent("optimize_gif_transparency", optimizeGifTransparency);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("magicksave", options, filename);
+        this.Call("magicksave", saveOptions, filename);
     }
 
     /// <summary>
@@ -5318,19 +5318,19 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] MagicksaveBuffer(string format = null, int? quality = null, bool? optimizeGifFrames = null, bool? optimizeGifTransparency = null, int? bitdepth = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(format), format);
-        options.AddIfPresent(nameof(quality), quality);
-        options.AddIfPresent("optimize_gif_frames", optimizeGifFrames);
-        options.AddIfPresent("optimize_gif_transparency", optimizeGifTransparency);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(format), format);
+        saveOptions.AddIfPresent(nameof(quality), quality);
+        saveOptions.AddIfPresent("optimize_gif_frames", optimizeGifFrames);
+        saveOptions.AddIfPresent("optimize_gif_transparency", optimizeGifTransparency);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("magicksave_buffer", options) as byte[];
+        return this.Call("magicksave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -5774,14 +5774,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Matload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("matload", options, filename) as Image;
+        return Operation.Call("matload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -5801,16 +5801,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Matload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("matload", options, filename) as object[];
+        var results = Operation.Call("matload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -5848,14 +5848,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Matrixload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("matrixload", options, filename) as Image;
+        return Operation.Call("matrixload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -5875,16 +5875,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Matrixload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("matrixload", options, filename) as object[];
+        var results = Operation.Call("matrixload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -5907,13 +5907,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image MatrixloadSource(Source source, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("matrixload_source", options, source) as Image;
+        return Operation.Call("matrixload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -5955,15 +5955,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image MatrixloadSource(Source source, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("matrixload_source", options, source) as object[];
+        var results = Operation.Call("matrixload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -6049,14 +6049,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Matrixsave(string filename, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("matrixsave", options, filename);
+        this.Call("matrixsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -6074,14 +6074,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void MatrixsaveTarget(Target target, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("matrixsave_target", options, target);
+        this.Call("matrixsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -6964,14 +6964,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Niftiload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("niftiload", options, filename) as Image;
+        return Operation.Call("niftiload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -6991,16 +6991,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Niftiload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("niftiload", options, filename) as object[];
+        var results = Operation.Call("niftiload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7023,13 +7023,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image NiftiloadSource(Source source, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("niftiload_source", options, source) as Image;
+        return Operation.Call("niftiload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -7071,15 +7071,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image NiftiloadSource(Source source, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("niftiload_source", options, source) as object[];
+        var results = Operation.Call("niftiload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7126,14 +7126,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Niftisave(string filename, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("niftisave", options, filename);
+        this.Call("niftisave", saveOptions, filename);
     }
 
     /// <summary>
@@ -7194,14 +7194,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Openexrload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("openexrload", options, filename) as Image;
+        return Operation.Call("openexrload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -7221,16 +7221,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Openexrload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("openexrload", options, filename) as object[];
+        var results = Operation.Call("openexrload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7259,19 +7259,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Openslideload(string filename, int? level = null, bool? autocrop = null, string associated = null, bool? attachAssociated = null, bool? rgb = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(level), level);
-        options.AddIfPresent(nameof(autocrop), autocrop);
-        options.AddIfPresent(nameof(associated), associated);
-        options.AddIfPresent("attach_associated", attachAssociated);
-        options.AddIfPresent(nameof(rgb), rgb);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(level), level);
+        loadOptions.AddIfPresent(nameof(autocrop), autocrop);
+        loadOptions.AddIfPresent(nameof(associated), associated);
+        loadOptions.AddIfPresent("attach_associated", attachAssociated);
+        loadOptions.AddIfPresent(nameof(rgb), rgb);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("openslideload", options, filename) as Image;
+        return Operation.Call("openslideload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -7296,21 +7296,21 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Openslideload(string filename, out Enums.ForeignFlags flags, int? level = null, bool? autocrop = null, string associated = null, bool? attachAssociated = null, bool? rgb = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(level), level);
-        options.AddIfPresent(nameof(autocrop), autocrop);
-        options.AddIfPresent(nameof(associated), associated);
-        options.AddIfPresent("attach_associated", attachAssociated);
-        options.AddIfPresent(nameof(rgb), rgb);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(level), level);
+        loadOptions.AddIfPresent(nameof(autocrop), autocrop);
+        loadOptions.AddIfPresent(nameof(associated), associated);
+        loadOptions.AddIfPresent("attach_associated", attachAssociated);
+        loadOptions.AddIfPresent(nameof(rgb), rgb);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("openslideload", options, filename) as object[];
+        var results = Operation.Call("openslideload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7338,18 +7338,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image OpenslideloadSource(Source source, int? level = null, bool? autocrop = null, string associated = null, bool? attachAssociated = null, bool? rgb = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(level), level);
-        options.AddIfPresent(nameof(autocrop), autocrop);
-        options.AddIfPresent(nameof(associated), associated);
-        options.AddIfPresent("attach_associated", attachAssociated);
-        options.AddIfPresent(nameof(rgb), rgb);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(level), level);
+        loadOptions.AddIfPresent(nameof(autocrop), autocrop);
+        loadOptions.AddIfPresent(nameof(associated), associated);
+        loadOptions.AddIfPresent("attach_associated", attachAssociated);
+        loadOptions.AddIfPresent(nameof(rgb), rgb);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("openslideload_source", options, source) as Image;
+        return Operation.Call("openslideload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -7401,20 +7401,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image OpenslideloadSource(Source source, out Enums.ForeignFlags flags, int? level = null, bool? autocrop = null, string associated = null, bool? attachAssociated = null, bool? rgb = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(level), level);
-        options.AddIfPresent(nameof(autocrop), autocrop);
-        options.AddIfPresent(nameof(associated), associated);
-        options.AddIfPresent("attach_associated", attachAssociated);
-        options.AddIfPresent(nameof(rgb), rgb);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(level), level);
+        loadOptions.AddIfPresent(nameof(autocrop), autocrop);
+        loadOptions.AddIfPresent(nameof(associated), associated);
+        loadOptions.AddIfPresent("attach_associated", attachAssociated);
+        loadOptions.AddIfPresent(nameof(rgb), rgb);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("openslideload_source", options, source) as object[];
+        var results = Operation.Call("openslideload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7474,21 +7474,21 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Pdfload(string filename, int? page = null, int? n = null, double? dpi = null, double? scale = null, double[] background = null, string password = null, Enums.ForeignPdfPageBox? pageBox = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent(nameof(password), password);
-        options.AddIfPresent("page_box", pageBox);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(background), background);
+        loadOptions.AddIfPresent(nameof(password), password);
+        loadOptions.AddIfPresent("page_box", pageBox);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("pdfload", options, filename) as Image;
+        return Operation.Call("pdfload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -7515,23 +7515,23 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Pdfload(string filename, out Enums.ForeignFlags flags, int? page = null, int? n = null, double? dpi = null, double? scale = null, double[] background = null, string password = null, Enums.ForeignPdfPageBox? pageBox = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent(nameof(password), password);
-        options.AddIfPresent("page_box", pageBox);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(background), background);
+        loadOptions.AddIfPresent(nameof(password), password);
+        loadOptions.AddIfPresent("page_box", pageBox);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("pdfload", options, filename) as object[];
+        var results = Operation.Call("pdfload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7561,20 +7561,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PdfloadBuffer(byte[] buffer, int? page = null, int? n = null, double? dpi = null, double? scale = null, double[] background = null, string password = null, Enums.ForeignPdfPageBox? pageBox = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent(nameof(password), password);
-        options.AddIfPresent("page_box", pageBox);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(background), background);
+        loadOptions.AddIfPresent(nameof(password), password);
+        loadOptions.AddIfPresent("page_box", pageBox);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("pdfload_buffer", options, buffer) as Image;
+        return Operation.Call("pdfload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -7600,22 +7600,22 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PdfloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? page = null, int? n = null, double? dpi = null, double? scale = null, double[] background = null, string password = null, Enums.ForeignPdfPageBox? pageBox = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent(nameof(password), password);
-        options.AddIfPresent("page_box", pageBox);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(background), background);
+        loadOptions.AddIfPresent(nameof(password), password);
+        loadOptions.AddIfPresent("page_box", pageBox);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("pdfload_buffer", options, buffer) as object[];
+        var results = Operation.Call("pdfload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7645,20 +7645,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PdfloadSource(Source source, int? page = null, int? n = null, double? dpi = null, double? scale = null, double[] background = null, string password = null, Enums.ForeignPdfPageBox? pageBox = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent(nameof(password), password);
-        options.AddIfPresent("page_box", pageBox);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(background), background);
+        loadOptions.AddIfPresent(nameof(password), password);
+        loadOptions.AddIfPresent("page_box", pageBox);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("pdfload_source", options, source) as Image;
+        return Operation.Call("pdfload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -7714,22 +7714,22 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PdfloadSource(Source source, out Enums.ForeignFlags flags, int? page = null, int? n = null, double? dpi = null, double? scale = null, double[] background = null, string password = null, Enums.ForeignPdfPageBox? pageBox = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent(nameof(password), password);
-        options.AddIfPresent("page_box", pageBox);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(background), background);
+        loadOptions.AddIfPresent(nameof(password), password);
+        loadOptions.AddIfPresent("page_box", pageBox);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("pdfload_source", options, source) as object[];
+        var results = Operation.Call("pdfload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7840,15 +7840,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Pngload(string filename, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("pngload", options, filename) as Image;
+        return Operation.Call("pngload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -7869,17 +7869,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Pngload(string filename, out Enums.ForeignFlags flags, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("pngload", options, filename) as object[];
+        var results = Operation.Call("pngload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7903,14 +7903,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PngloadBuffer(byte[] buffer, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("pngload_buffer", options, buffer) as Image;
+        return Operation.Call("pngload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -7930,16 +7930,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PngloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("pngload_buffer", options, buffer) as object[];
+        var results = Operation.Call("pngload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -7963,14 +7963,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PngloadSource(Source source, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("pngload_source", options, source) as Image;
+        return Operation.Call("pngload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -8014,16 +8014,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PngloadSource(Source source, out Enums.ForeignFlags flags, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("pngload_source", options, source) as object[];
+        var results = Operation.Call("pngload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -8079,22 +8079,22 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Pngsave(string filename, int? compression = null, bool? interlace = null, Enums.ForeignPngFilter? filter = null, bool? palette = null, int? q = null, double? dither = null, int? bitdepth = null, int? effort = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent(nameof(filter), filter);
-        options.AddIfPresent(nameof(palette), palette);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(dither), dither);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent(nameof(filter), filter);
+        saveOptions.AddIfPresent(nameof(palette), palette);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(dither), dither);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("pngsave", options, filename);
+        this.Call("pngsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -8120,22 +8120,22 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] PngsaveBuffer(int? compression = null, bool? interlace = null, Enums.ForeignPngFilter? filter = null, bool? palette = null, int? q = null, double? dither = null, int? bitdepth = null, int? effort = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent(nameof(filter), filter);
-        options.AddIfPresent(nameof(palette), palette);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(dither), dither);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent(nameof(filter), filter);
+        saveOptions.AddIfPresent(nameof(palette), palette);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(dither), dither);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("pngsave_buffer", options) as byte[];
+        return this.Call("pngsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -8161,22 +8161,22 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void PngsaveTarget(Target target, int? compression = null, bool? interlace = null, Enums.ForeignPngFilter? filter = null, bool? palette = null, int? q = null, double? dither = null, int? bitdepth = null, int? effort = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent(nameof(interlace), interlace);
-        options.AddIfPresent(nameof(filter), filter);
-        options.AddIfPresent(nameof(palette), palette);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(dither), dither);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent(nameof(interlace), interlace);
+        saveOptions.AddIfPresent(nameof(filter), filter);
+        saveOptions.AddIfPresent(nameof(palette), palette);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(dither), dither);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("pngsave_target", options, target);
+        this.Call("pngsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -8222,14 +8222,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Ppmload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("ppmload", options, filename) as Image;
+        return Operation.Call("ppmload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -8249,16 +8249,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Ppmload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("ppmload", options, filename) as object[];
+        var results = Operation.Call("ppmload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -8281,13 +8281,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PpmloadBuffer(byte[] buffer, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("ppmload_buffer", options, buffer) as Image;
+        return Operation.Call("ppmload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -8306,15 +8306,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PpmloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("ppmload_buffer", options, buffer) as object[];
+        var results = Operation.Call("ppmload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -8337,13 +8337,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PpmloadSource(Source source, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("ppmload_source", options, source) as Image;
+        return Operation.Call("ppmload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -8385,15 +8385,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image PpmloadSource(Source source, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("ppmload_source", options, source) as object[];
+        var results = Operation.Call("ppmload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -8443,17 +8443,17 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Ppmsave(string filename, Enums.ForeignPpmFormat? format = null, bool? ascii = null, int? bitdepth = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(format), format);
-        options.AddIfPresent(nameof(ascii), ascii);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(format), format);
+        saveOptions.AddIfPresent(nameof(ascii), ascii);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("ppmsave", options, filename);
+        this.Call("ppmsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -8474,17 +8474,17 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void PpmsaveTarget(Target target, Enums.ForeignPpmFormat? format = null, bool? ascii = null, int? bitdepth = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(format), format);
-        options.AddIfPresent(nameof(ascii), ascii);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(format), format);
+        saveOptions.AddIfPresent(nameof(ascii), ascii);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("ppmsave_target", options, target);
+        this.Call("ppmsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -8635,14 +8635,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Radload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("radload", options, filename) as Image;
+        return Operation.Call("radload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -8662,16 +8662,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Radload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("radload", options, filename) as object[];
+        var results = Operation.Call("radload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -8694,13 +8694,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image RadloadBuffer(byte[] buffer, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("radload_buffer", options, buffer) as Image;
+        return Operation.Call("radload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -8719,15 +8719,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image RadloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("radload_buffer", options, buffer) as object[];
+        var results = Operation.Call("radload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -8750,13 +8750,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image RadloadSource(Source source, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("radload_source", options, source) as Image;
+        return Operation.Call("radload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -8798,15 +8798,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image RadloadSource(Source source, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("radload_source", options, source) as object[];
+        var results = Operation.Call("radload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -8853,14 +8853,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Radsave(string filename, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("radsave", options, filename);
+        this.Call("radsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -8878,14 +8878,14 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] RadsaveBuffer(Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("radsave_buffer", options) as byte[];
+        return this.Call("radsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -8903,14 +8903,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void RadsaveTarget(Target target, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("radsave_target", options, target);
+        this.Call("radsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -8971,17 +8971,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Rawload(string filename, int width, int height, int bands, ulong? offset = null, Enums.BandFormat? format = null, Enums.Interpretation? interpretation = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(offset), offset);
-        options.AddIfPresent(nameof(format), format);
-        options.AddIfPresent(nameof(interpretation), interpretation);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(offset), offset);
+        loadOptions.AddIfPresent(nameof(format), format);
+        loadOptions.AddIfPresent(nameof(interpretation), interpretation);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("rawload", options, filename, width, height, bands) as Image;
+        return Operation.Call("rawload", loadOptions, filename, width, height, bands) as Image;
     }
 
     /// <summary>
@@ -9007,19 +9007,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Rawload(string filename, int width, int height, int bands, out Enums.ForeignFlags flags, ulong? offset = null, Enums.BandFormat? format = null, Enums.Interpretation? interpretation = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(offset), offset);
-        options.AddIfPresent(nameof(format), format);
-        options.AddIfPresent(nameof(interpretation), interpretation);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(offset), offset);
+        loadOptions.AddIfPresent(nameof(format), format);
+        loadOptions.AddIfPresent(nameof(interpretation), interpretation);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("rawload", options, filename, width, height, bands) as object[];
+        var results = Operation.Call("rawload", loadOptions, filename, width, height, bands) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -9042,14 +9042,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Rawsave(string filename, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("rawsave", options, filename);
+        this.Call("rawsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -9067,14 +9067,14 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] RawsaveBuffer(Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("rawsave_buffer", options) as byte[];
+        return this.Call("rawsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -9092,14 +9092,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void RawsaveTarget(Target target, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("rawsave_target", options, target);
+        this.Call("rawsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -9947,19 +9947,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Svgload(string filename, double? dpi = null, double? scale = null, bool? unlimited = null, string stylesheet = null, bool? highBitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(stylesheet), stylesheet);
-        options.AddIfPresent("high_bitdepth", highBitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(stylesheet), stylesheet);
+        loadOptions.AddIfPresent("high_bitdepth", highBitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("svgload", options, filename) as Image;
+        return Operation.Call("svgload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -9984,21 +9984,21 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Svgload(string filename, out Enums.ForeignFlags flags, double? dpi = null, double? scale = null, bool? unlimited = null, string stylesheet = null, bool? highBitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(stylesheet), stylesheet);
-        options.AddIfPresent("high_bitdepth", highBitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(stylesheet), stylesheet);
+        loadOptions.AddIfPresent("high_bitdepth", highBitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("svgload", options, filename) as object[];
+        var results = Operation.Call("svgload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -10026,18 +10026,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image SvgloadBuffer(byte[] buffer, double? dpi = null, double? scale = null, bool? unlimited = null, string stylesheet = null, bool? highBitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(stylesheet), stylesheet);
-        options.AddIfPresent("high_bitdepth", highBitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(stylesheet), stylesheet);
+        loadOptions.AddIfPresent("high_bitdepth", highBitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("svgload_buffer", options, buffer) as Image;
+        return Operation.Call("svgload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -10061,20 +10061,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image SvgloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, double? dpi = null, double? scale = null, bool? unlimited = null, string stylesheet = null, bool? highBitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(stylesheet), stylesheet);
-        options.AddIfPresent("high_bitdepth", highBitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(stylesheet), stylesheet);
+        loadOptions.AddIfPresent("high_bitdepth", highBitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("svgload_buffer", options, buffer) as object[];
+        var results = Operation.Call("svgload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -10102,18 +10102,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image SvgloadSource(Source source, double? dpi = null, double? scale = null, bool? unlimited = null, string stylesheet = null, bool? highBitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(stylesheet), stylesheet);
-        options.AddIfPresent("high_bitdepth", highBitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(stylesheet), stylesheet);
+        loadOptions.AddIfPresent("high_bitdepth", highBitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("svgload_source", options, source) as Image;
+        return Operation.Call("svgload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -10165,20 +10165,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image SvgloadSource(Source source, out Enums.ForeignFlags flags, double? dpi = null, double? scale = null, bool? unlimited = null, string stylesheet = null, bool? highBitdepth = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(dpi), dpi);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(stylesheet), stylesheet);
-        options.AddIfPresent("high_bitdepth", highBitdepth);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(dpi), dpi);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(stylesheet), stylesheet);
+        loadOptions.AddIfPresent("high_bitdepth", highBitdepth);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("svgload_source", options, source) as object[];
+        var results = Operation.Call("svgload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -10607,19 +10607,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Tiffload(string filename, int? page = null, int? n = null, bool? autorotate = null, int? subifd = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(subifd), subifd);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("tiffload", options, filename) as Image;
+        return Operation.Call("tiffload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -10644,21 +10644,21 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Tiffload(string filename, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? autorotate = null, int? subifd = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(subifd), subifd);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("tiffload", options, filename) as object[];
+        var results = Operation.Call("tiffload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -10686,18 +10686,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image TiffloadBuffer(byte[] buffer, int? page = null, int? n = null, bool? autorotate = null, int? subifd = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(subifd), subifd);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("tiffload_buffer", options, buffer) as Image;
+        return Operation.Call("tiffload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -10721,20 +10721,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image TiffloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? autorotate = null, int? subifd = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(subifd), subifd);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("tiffload_buffer", options, buffer) as object[];
+        var results = Operation.Call("tiffload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -10762,18 +10762,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image TiffloadSource(Source source, int? page = null, int? n = null, bool? autorotate = null, int? subifd = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(subifd), subifd);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("tiffload_source", options, source) as Image;
+        return Operation.Call("tiffload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -10825,20 +10825,20 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image TiffloadSource(Source source, out Enums.ForeignFlags flags, int? page = null, int? n = null, bool? autorotate = null, int? subifd = null, bool? unlimited = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(autorotate), autorotate);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(unlimited), unlimited);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(autorotate), autorotate);
+        loadOptions.AddIfPresent(nameof(subifd), subifd);
+        loadOptions.AddIfPresent(nameof(unlimited), unlimited);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("tiffload_source", options, source) as object[];
+        var results = Operation.Call("tiffload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -10910,34 +10910,34 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Tiffsave(string filename, Enums.ForeignTiffCompression? compression = null, int? q = null, Enums.ForeignTiffPredictor? predictor = null, bool? tile = null, int? tileWidth = null, int? tileHeight = null, bool? pyramid = null, bool? miniswhite = null, int? bitdepth = null, Enums.ForeignTiffResunit? resunit = null, double? xres = null, double? yres = null, bool? bigtiff = null, bool? properties = null, Enums.RegionShrink? regionShrink = null, int? level = null, bool? lossless = null, Enums.ForeignDzDepth? depth = null, bool? subifd = null, bool? premultiply = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(predictor), predictor);
-        options.AddIfPresent(nameof(tile), tile);
-        options.AddIfPresent("tile_width", tileWidth);
-        options.AddIfPresent("tile_height", tileHeight);
-        options.AddIfPresent(nameof(pyramid), pyramid);
-        options.AddIfPresent(nameof(miniswhite), miniswhite);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(resunit), resunit);
-        options.AddIfPresent(nameof(xres), xres);
-        options.AddIfPresent(nameof(yres), yres);
-        options.AddIfPresent(nameof(bigtiff), bigtiff);
-        options.AddIfPresent(nameof(properties), properties);
-        options.AddIfPresent("region_shrink", regionShrink);
-        options.AddIfPresent(nameof(level), level);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(depth), depth);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(premultiply), premultiply);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(predictor), predictor);
+        saveOptions.AddIfPresent(nameof(tile), tile);
+        saveOptions.AddIfPresent("tile_width", tileWidth);
+        saveOptions.AddIfPresent("tile_height", tileHeight);
+        saveOptions.AddIfPresent(nameof(pyramid), pyramid);
+        saveOptions.AddIfPresent(nameof(miniswhite), miniswhite);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(resunit), resunit);
+        saveOptions.AddIfPresent(nameof(xres), xres);
+        saveOptions.AddIfPresent(nameof(yres), yres);
+        saveOptions.AddIfPresent(nameof(bigtiff), bigtiff);
+        saveOptions.AddIfPresent(nameof(properties), properties);
+        saveOptions.AddIfPresent("region_shrink", regionShrink);
+        saveOptions.AddIfPresent(nameof(level), level);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(depth), depth);
+        saveOptions.AddIfPresent(nameof(subifd), subifd);
+        saveOptions.AddIfPresent(nameof(premultiply), premultiply);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("tiffsave", options, filename);
+        this.Call("tiffsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -10975,34 +10975,34 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] TiffsaveBuffer(Enums.ForeignTiffCompression? compression = null, int? q = null, Enums.ForeignTiffPredictor? predictor = null, bool? tile = null, int? tileWidth = null, int? tileHeight = null, bool? pyramid = null, bool? miniswhite = null, int? bitdepth = null, Enums.ForeignTiffResunit? resunit = null, double? xres = null, double? yres = null, bool? bigtiff = null, bool? properties = null, Enums.RegionShrink? regionShrink = null, int? level = null, bool? lossless = null, Enums.ForeignDzDepth? depth = null, bool? subifd = null, bool? premultiply = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(predictor), predictor);
-        options.AddIfPresent(nameof(tile), tile);
-        options.AddIfPresent("tile_width", tileWidth);
-        options.AddIfPresent("tile_height", tileHeight);
-        options.AddIfPresent(nameof(pyramid), pyramid);
-        options.AddIfPresent(nameof(miniswhite), miniswhite);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(resunit), resunit);
-        options.AddIfPresent(nameof(xres), xres);
-        options.AddIfPresent(nameof(yres), yres);
-        options.AddIfPresent(nameof(bigtiff), bigtiff);
-        options.AddIfPresent(nameof(properties), properties);
-        options.AddIfPresent("region_shrink", regionShrink);
-        options.AddIfPresent(nameof(level), level);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(depth), depth);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(premultiply), premultiply);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(predictor), predictor);
+        saveOptions.AddIfPresent(nameof(tile), tile);
+        saveOptions.AddIfPresent("tile_width", tileWidth);
+        saveOptions.AddIfPresent("tile_height", tileHeight);
+        saveOptions.AddIfPresent(nameof(pyramid), pyramid);
+        saveOptions.AddIfPresent(nameof(miniswhite), miniswhite);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(resunit), resunit);
+        saveOptions.AddIfPresent(nameof(xres), xres);
+        saveOptions.AddIfPresent(nameof(yres), yres);
+        saveOptions.AddIfPresent(nameof(bigtiff), bigtiff);
+        saveOptions.AddIfPresent(nameof(properties), properties);
+        saveOptions.AddIfPresent("region_shrink", regionShrink);
+        saveOptions.AddIfPresent(nameof(level), level);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(depth), depth);
+        saveOptions.AddIfPresent(nameof(subifd), subifd);
+        saveOptions.AddIfPresent(nameof(premultiply), premultiply);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("tiffsave_buffer", options) as byte[];
+        return this.Call("tiffsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -11040,34 +11040,34 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void TiffsaveTarget(Target target, Enums.ForeignTiffCompression? compression = null, int? q = null, Enums.ForeignTiffPredictor? predictor = null, bool? tile = null, int? tileWidth = null, int? tileHeight = null, bool? pyramid = null, bool? miniswhite = null, int? bitdepth = null, Enums.ForeignTiffResunit? resunit = null, double? xres = null, double? yres = null, bool? bigtiff = null, bool? properties = null, Enums.RegionShrink? regionShrink = null, int? level = null, bool? lossless = null, Enums.ForeignDzDepth? depth = null, bool? subifd = null, bool? premultiply = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent(nameof(compression), compression);
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(predictor), predictor);
-        options.AddIfPresent(nameof(tile), tile);
-        options.AddIfPresent("tile_width", tileWidth);
-        options.AddIfPresent("tile_height", tileHeight);
-        options.AddIfPresent(nameof(pyramid), pyramid);
-        options.AddIfPresent(nameof(miniswhite), miniswhite);
-        options.AddIfPresent(nameof(bitdepth), bitdepth);
-        options.AddIfPresent(nameof(resunit), resunit);
-        options.AddIfPresent(nameof(xres), xres);
-        options.AddIfPresent(nameof(yres), yres);
-        options.AddIfPresent(nameof(bigtiff), bigtiff);
-        options.AddIfPresent(nameof(properties), properties);
-        options.AddIfPresent("region_shrink", regionShrink);
-        options.AddIfPresent(nameof(level), level);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(depth), depth);
-        options.AddIfPresent(nameof(subifd), subifd);
-        options.AddIfPresent(nameof(premultiply), premultiply);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent(nameof(compression), compression);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(predictor), predictor);
+        saveOptions.AddIfPresent(nameof(tile), tile);
+        saveOptions.AddIfPresent("tile_width", tileWidth);
+        saveOptions.AddIfPresent("tile_height", tileHeight);
+        saveOptions.AddIfPresent(nameof(pyramid), pyramid);
+        saveOptions.AddIfPresent(nameof(miniswhite), miniswhite);
+        saveOptions.AddIfPresent(nameof(bitdepth), bitdepth);
+        saveOptions.AddIfPresent(nameof(resunit), resunit);
+        saveOptions.AddIfPresent(nameof(xres), xres);
+        saveOptions.AddIfPresent(nameof(yres), yres);
+        saveOptions.AddIfPresent(nameof(bigtiff), bigtiff);
+        saveOptions.AddIfPresent(nameof(properties), properties);
+        saveOptions.AddIfPresent("region_shrink", regionShrink);
+        saveOptions.AddIfPresent(nameof(level), level);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(depth), depth);
+        saveOptions.AddIfPresent(nameof(subifd), subifd);
+        saveOptions.AddIfPresent(nameof(premultiply), premultiply);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("tiffsave_target", options, target);
+        this.Call("tiffsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -11225,15 +11225,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Uhdrload(string filename, int? shrink = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("uhdrload", options, filename) as Image;
+        return Operation.Call("uhdrload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -11254,17 +11254,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Uhdrload(string filename, out Enums.ForeignFlags flags, int? shrink = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("uhdrload", options, filename) as object[];
+        var results = Operation.Call("uhdrload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -11288,14 +11288,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image UhdrloadBuffer(byte[] buffer, int? shrink = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("uhdrload_buffer", options, buffer) as Image;
+        return Operation.Call("uhdrload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -11315,16 +11315,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image UhdrloadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? shrink = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("uhdrload_buffer", options, buffer) as object[];
+        var results = Operation.Call("uhdrload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -11348,14 +11348,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image UhdrloadSource(Source source, int? shrink = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("uhdrload_source", options, source) as Image;
+        return Operation.Call("uhdrload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -11399,16 +11399,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image UhdrloadSource(Source source, out Enums.ForeignFlags flags, int? shrink = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(shrink), shrink);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(shrink), shrink);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("uhdrload_source", options, source) as object[];
+        var results = Operation.Call("uhdrload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -11458,16 +11458,16 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Uhdrsave(string filename, int? q = null, int? gainmapScaleFactor = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("gainmap_scale_factor", gainmapScaleFactor);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("gainmap_scale_factor", gainmapScaleFactor);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("uhdrsave", options, filename);
+        this.Call("uhdrsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -11487,16 +11487,16 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] UhdrsaveBuffer(int? q = null, int? gainmapScaleFactor = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("gainmap_scale_factor", gainmapScaleFactor);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("gainmap_scale_factor", gainmapScaleFactor);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("uhdrsave_buffer", options) as byte[];
+        return this.Call("uhdrsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -11516,16 +11516,16 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void UhdrsaveTarget(Target target, int? q = null, int? gainmapScaleFactor = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent("gainmap_scale_factor", gainmapScaleFactor);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent("gainmap_scale_factor", gainmapScaleFactor);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("uhdrsave_target", options, target);
+        this.Call("uhdrsave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -11586,14 +11586,14 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Vipsload(string filename, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("vipsload", options, filename) as Image;
+        return Operation.Call("vipsload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -11613,16 +11613,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Vipsload(string filename, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("vipsload", options, filename) as object[];
+        var results = Operation.Call("vipsload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -11645,13 +11645,13 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image VipsloadSource(Source source, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("vipsload_source", options, source) as Image;
+        return Operation.Call("vipsload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -11693,15 +11693,15 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image VipsloadSource(Source source, out Enums.ForeignFlags flags, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("vipsload_source", options, source) as object[];
+        var results = Operation.Call("vipsload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -11748,14 +11748,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Vipssave(string filename, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("vipssave", options, filename);
+        this.Call("vipssave", saveOptions, filename);
     }
 
     /// <summary>
@@ -11773,14 +11773,14 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void VipssaveTarget(Target target, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("vipssave_target", options, target);
+        this.Call("vipssave_target", saveOptions, target);
     }
 
     /// <summary>
@@ -11821,17 +11821,17 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Webpload(string filename, int? page = null, int? n = null, double? scale = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        return Operation.Call("webpload", options, filename) as Image;
+        return Operation.Call("webpload", loadOptions, filename) as Image;
     }
 
     /// <summary>
@@ -11854,19 +11854,19 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image Webpload(string filename, out Enums.ForeignFlags flags, int? page = null, int? n = null, double? scale = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null, bool? revalidate = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
-        options.AddIfPresent(nameof(revalidate), revalidate);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(revalidate), revalidate);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("webpload", options, filename) as object[];
+        var results = Operation.Call("webpload", loadOptions, filename) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -11892,16 +11892,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image WebploadBuffer(byte[] buffer, int? page = null, int? n = null, double? scale = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("webpload_buffer", options, buffer) as Image;
+        return Operation.Call("webpload_buffer", loadOptions, buffer) as Image;
     }
 
     /// <summary>
@@ -11923,18 +11923,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image WebploadBuffer(byte[] buffer, out Enums.ForeignFlags flags, int? page = null, int? n = null, double? scale = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("webpload_buffer", options, buffer) as object[];
+        var results = Operation.Call("webpload_buffer", loadOptions, buffer) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -11960,16 +11960,16 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image WebploadSource(Source source, int? page = null, int? n = null, double? scale = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        return Operation.Call("webpload_source", options, source) as Image;
+        return Operation.Call("webpload_source", loadOptions, source) as Image;
     }
 
     /// <summary>
@@ -12017,18 +12017,18 @@ public partial class Image
     /// <returns>A new <see cref="Image"/>.</returns>
     public static Image WebploadSource(Source source, out Enums.ForeignFlags flags, int? page = null, int? n = null, double? scale = null, bool? memory = null, Enums.Access? access = null, Enums.FailOn? failOn = null)
     {
-        var options = new VOption();
+        var loadOptions = new VOption();
 
-        options.AddIfPresent(nameof(page), page);
-        options.AddIfPresent(nameof(n), n);
-        options.AddIfPresent(nameof(scale), scale);
-        options.AddIfPresent(nameof(memory), memory);
-        options.AddIfPresent(nameof(access), access);
-        options.AddFailOn(failOn);
+        loadOptions.AddIfPresent(nameof(page), page);
+        loadOptions.AddIfPresent(nameof(n), n);
+        loadOptions.AddIfPresent(nameof(scale), scale);
+        loadOptions.AddIfPresent(nameof(memory), memory);
+        loadOptions.AddIfPresent(nameof(access), access);
+        loadOptions.AddFailOn(failOn);
 
-        options.Add("flags", true);
+        loadOptions.Add("flags", true);
 
-        var results = Operation.Call("webpload_source", options, source) as object[];
+        var results = Operation.Call("webpload_source", loadOptions, source) as object[];
         var finalResult = results?[0] as Image;
         var opts = results?[1] as VOption;
         flags = (Enums.ForeignFlags)opts?["flags"];
@@ -12093,29 +12093,29 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void Webpsave(string filename, int? q = null, bool? lossless = null, bool? exact = null, Enums.ForeignWebpPreset? preset = null, bool? smartSubsample = null, bool? nearLossless = null, int? alphaQ = null, bool? minSize = null, int? kmin = null, int? kmax = null, int? effort = null, int? targetSize = null, bool? mixed = null, bool? smartDeblock = null, int? passes = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(exact), exact);
-        options.AddIfPresent(nameof(preset), preset);
-        options.AddIfPresent("smart_subsample", smartSubsample);
-        options.AddIfPresent("near_lossless", nearLossless);
-        options.AddIfPresent("alpha_q", alphaQ);
-        options.AddIfPresent("min_size", minSize);
-        options.AddIfPresent(nameof(kmin), kmin);
-        options.AddIfPresent(nameof(kmax), kmax);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent("target_size", targetSize);
-        options.AddIfPresent(nameof(mixed), mixed);
-        options.AddIfPresent("smart_deblock", smartDeblock);
-        options.AddIfPresent(nameof(passes), passes);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(exact), exact);
+        saveOptions.AddIfPresent(nameof(preset), preset);
+        saveOptions.AddIfPresent("smart_subsample", smartSubsample);
+        saveOptions.AddIfPresent("near_lossless", nearLossless);
+        saveOptions.AddIfPresent("alpha_q", alphaQ);
+        saveOptions.AddIfPresent("min_size", minSize);
+        saveOptions.AddIfPresent(nameof(kmin), kmin);
+        saveOptions.AddIfPresent(nameof(kmax), kmax);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent("target_size", targetSize);
+        saveOptions.AddIfPresent(nameof(mixed), mixed);
+        saveOptions.AddIfPresent("smart_deblock", smartDeblock);
+        saveOptions.AddIfPresent(nameof(passes), passes);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("webpsave", options, filename);
+        this.Call("webpsave", saveOptions, filename);
     }
 
     /// <summary>
@@ -12148,29 +12148,29 @@ public partial class Image
     /// <returns>An array of bytes.</returns>
     public byte[] WebpsaveBuffer(int? q = null, bool? lossless = null, bool? exact = null, Enums.ForeignWebpPreset? preset = null, bool? smartSubsample = null, bool? nearLossless = null, int? alphaQ = null, bool? minSize = null, int? kmin = null, int? kmax = null, int? effort = null, int? targetSize = null, bool? mixed = null, bool? smartDeblock = null, int? passes = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(exact), exact);
-        options.AddIfPresent(nameof(preset), preset);
-        options.AddIfPresent("smart_subsample", smartSubsample);
-        options.AddIfPresent("near_lossless", nearLossless);
-        options.AddIfPresent("alpha_q", alphaQ);
-        options.AddIfPresent("min_size", minSize);
-        options.AddIfPresent(nameof(kmin), kmin);
-        options.AddIfPresent(nameof(kmax), kmax);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent("target_size", targetSize);
-        options.AddIfPresent(nameof(mixed), mixed);
-        options.AddIfPresent("smart_deblock", smartDeblock);
-        options.AddIfPresent(nameof(passes), passes);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(exact), exact);
+        saveOptions.AddIfPresent(nameof(preset), preset);
+        saveOptions.AddIfPresent("smart_subsample", smartSubsample);
+        saveOptions.AddIfPresent("near_lossless", nearLossless);
+        saveOptions.AddIfPresent("alpha_q", alphaQ);
+        saveOptions.AddIfPresent("min_size", minSize);
+        saveOptions.AddIfPresent(nameof(kmin), kmin);
+        saveOptions.AddIfPresent(nameof(kmax), kmax);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent("target_size", targetSize);
+        saveOptions.AddIfPresent(nameof(mixed), mixed);
+        saveOptions.AddIfPresent("smart_deblock", smartDeblock);
+        saveOptions.AddIfPresent(nameof(passes), passes);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        return this.Call("webpsave_buffer", options) as byte[];
+        return this.Call("webpsave_buffer", saveOptions) as byte[];
     }
 
     /// <summary>
@@ -12202,29 +12202,29 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void WebpsaveMime(int? q = null, bool? lossless = null, bool? exact = null, Enums.ForeignWebpPreset? preset = null, bool? smartSubsample = null, bool? nearLossless = null, int? alphaQ = null, bool? minSize = null, int? kmin = null, int? kmax = null, int? effort = null, int? targetSize = null, bool? mixed = null, bool? smartDeblock = null, int? passes = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(exact), exact);
-        options.AddIfPresent(nameof(preset), preset);
-        options.AddIfPresent("smart_subsample", smartSubsample);
-        options.AddIfPresent("near_lossless", nearLossless);
-        options.AddIfPresent("alpha_q", alphaQ);
-        options.AddIfPresent("min_size", minSize);
-        options.AddIfPresent(nameof(kmin), kmin);
-        options.AddIfPresent(nameof(kmax), kmax);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent("target_size", targetSize);
-        options.AddIfPresent(nameof(mixed), mixed);
-        options.AddIfPresent("smart_deblock", smartDeblock);
-        options.AddIfPresent(nameof(passes), passes);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(exact), exact);
+        saveOptions.AddIfPresent(nameof(preset), preset);
+        saveOptions.AddIfPresent("smart_subsample", smartSubsample);
+        saveOptions.AddIfPresent("near_lossless", nearLossless);
+        saveOptions.AddIfPresent("alpha_q", alphaQ);
+        saveOptions.AddIfPresent("min_size", minSize);
+        saveOptions.AddIfPresent(nameof(kmin), kmin);
+        saveOptions.AddIfPresent(nameof(kmax), kmax);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent("target_size", targetSize);
+        saveOptions.AddIfPresent(nameof(mixed), mixed);
+        saveOptions.AddIfPresent("smart_deblock", smartDeblock);
+        saveOptions.AddIfPresent(nameof(passes), passes);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("webpsave_mime", options);
+        this.Call("webpsave_mime", saveOptions);
     }
 
     /// <summary>
@@ -12257,29 +12257,29 @@ public partial class Image
     /// <param name="profile">Filename of ICC profile to embed.</param>
     public void WebpsaveTarget(Target target, int? q = null, bool? lossless = null, bool? exact = null, Enums.ForeignWebpPreset? preset = null, bool? smartSubsample = null, bool? nearLossless = null, int? alphaQ = null, bool? minSize = null, int? kmin = null, int? kmax = null, int? effort = null, int? targetSize = null, bool? mixed = null, bool? smartDeblock = null, int? passes = null, Enums.ForeignKeep? keep = null, double[] background = null, int? pageHeight = null, string profile = null)
     {
-        var options = new VOption();
+        var saveOptions = new VOption();
 
-        options.AddIfPresent("Q", q);
-        options.AddIfPresent(nameof(lossless), lossless);
-        options.AddIfPresent(nameof(exact), exact);
-        options.AddIfPresent(nameof(preset), preset);
-        options.AddIfPresent("smart_subsample", smartSubsample);
-        options.AddIfPresent("near_lossless", nearLossless);
-        options.AddIfPresent("alpha_q", alphaQ);
-        options.AddIfPresent("min_size", minSize);
-        options.AddIfPresent(nameof(kmin), kmin);
-        options.AddIfPresent(nameof(kmax), kmax);
-        options.AddIfPresent(nameof(effort), effort);
-        options.AddIfPresent("target_size", targetSize);
-        options.AddIfPresent(nameof(mixed), mixed);
-        options.AddIfPresent("smart_deblock", smartDeblock);
-        options.AddIfPresent(nameof(passes), passes);
-        options.AddForeignKeep(keep);
-        options.AddIfPresent(nameof(background), background);
-        options.AddIfPresent("page_height", pageHeight);
-        options.AddIfPresent(nameof(profile), profile);
+        saveOptions.AddIfPresent("Q", q);
+        saveOptions.AddIfPresent(nameof(lossless), lossless);
+        saveOptions.AddIfPresent(nameof(exact), exact);
+        saveOptions.AddIfPresent(nameof(preset), preset);
+        saveOptions.AddIfPresent("smart_subsample", smartSubsample);
+        saveOptions.AddIfPresent("near_lossless", nearLossless);
+        saveOptions.AddIfPresent("alpha_q", alphaQ);
+        saveOptions.AddIfPresent("min_size", minSize);
+        saveOptions.AddIfPresent(nameof(kmin), kmin);
+        saveOptions.AddIfPresent(nameof(kmax), kmax);
+        saveOptions.AddIfPresent(nameof(effort), effort);
+        saveOptions.AddIfPresent("target_size", targetSize);
+        saveOptions.AddIfPresent(nameof(mixed), mixed);
+        saveOptions.AddIfPresent("smart_deblock", smartDeblock);
+        saveOptions.AddIfPresent(nameof(passes), passes);
+        saveOptions.AddForeignKeep(keep);
+        saveOptions.AddIfPresent(nameof(background), background);
+        saveOptions.AddIfPresent("page_height", pageHeight);
+        saveOptions.AddIfPresent(nameof(profile), profile);
 
-        this.Call("webpsave_target", options, target);
+        this.Call("webpsave_target", saveOptions, target);
     }
 
     /// <summary>
